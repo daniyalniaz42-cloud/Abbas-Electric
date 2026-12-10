@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abbas Electric Services - Bill</title>
+<title>Abbas Electric Services - Bill / Agreement</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
-  :root{ --yellow:#F7C11E; --black:#0b0d0a; }
+  :root{ --yellow:#F7C11E; --black:#0b0d0a; --ink:#1c2434; }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{background:#dfe5ec; font-family:'Segoe UI',Arial,sans-serif; padding:20px 0;}
 
@@ -39,43 +39,37 @@
   .line-input{border:none; border-bottom:1.5px solid #222; background:transparent;
               font-size:15px; padding:2px 4px; outline:none;}
 
+  /* ---------- BILL SECTION ---------- */
   .toprow{display:flex; justify-content:space-between; font-weight:700; font-size:15px;}
   .toprow .line-input{width:170px; font-weight:400; margin-left:6px;}
-
   .titleRow{text-align:center; margin:22px 0 18px;}
   #billTitle{border:none; background:transparent; outline:none; text-align:center;
              font-family:Georgia,serif; font-size:24px; font-weight:800;
-             letter-spacing:normal; text-decoration:none;
              border-bottom:2px solid #222; width:70%; padding-bottom:2px;}
-
   .infoRow{margin-bottom:10px; font-size:14px; display:flex; gap:8px; align-items:flex-start;}
   .infoRow b{min-width:70px;}
   .infoRow textarea{flex:1; border:none; background:transparent; outline:none; resize:none;
                     font-family:inherit; font-size:14px; line-height:1.5;}
   .infoRow .line-input{flex:1;}
-
   .tableWrap{position:relative; z-index:1;}
   table{width:100%; border-collapse:collapse; background:#fff;}
-  th{background:var(--black); color:var(--yellow); padding:7px 5px; font-size:13px;}
-  td{border:1px solid #999; padding:6px; font-size:14px; text-align:center;}
-  td .line-input{width:100%; text-align:left; border-bottom:none;}
+  #billTable th{background:var(--black); color:var(--yellow); padding:7px 5px; font-size:13px;}
+  #billTable td{border:1px solid #999; padding:6px; font-size:14px; text-align:center;}
+  #billTable td .line-input{width:100%; text-align:left; border-bottom:none;}
   input.num{width:70px; border:none; background:transparent; text-align:center; outline:none; font-size:14px;}
   .amt{font-weight:700;}
   .totalLabel{font-weight:800; text-align:center; background:#fffbe6;}
   #billTable.mode-area  .fxCol{display:none;}
   #billTable.mode-fixed .arCol{display:none;}
-  #billTable.mode-fixed .pctCol{display:none;}   /* Fixed bill mein Qty (%) nahi */
+  #billTable.mode-fixed .pctCol{display:none;}
   .del button{border:none; background:#e33; color:#fff; border-radius:50%;
               width:20px; height:20px; cursor:pointer; line-height:1;}
-
   .recRow{display:flex; justify-content:flex-end; gap:24px; margin-top:10px; font-size:14px; font-weight:700;}
   .recRow input{width:110px; border:1px solid #bbb; padding:2px 6px; text-align:right;}
-
   .msg{margin-top:16px; font-size:14px; line-height:1.6;}
   .msg select{margin-left:8px; font-size:12px; padding:3px; border:1px solid #ccc; background:#fff; cursor:pointer;}
   .msg textarea{width:100%; margin-top:6px; border:none; background:transparent; outline:none;
                 resize:none; font-family:inherit; font-size:14px; line-height:1.6;}
-
   .sigArea{display:flex; justify-content:space-between; align-items:flex-end;
            margin-top:auto; padding-top:30px; position:relative; z-index:1;}
   .sigLeft p{font-size:14px; line-height:1.5;}
@@ -85,6 +79,39 @@
                  font-weight:800; font-size:15px; width:240px;}
   .sigRight{font-weight:700; font-size:18px; font-family:Georgia,serif; display:flex; align-items:flex-end;}
   .sigRight .line{width:160px; border-bottom:1.5px solid #222; margin-left:8px;}
+
+  /* ---------- AGREEMENT SECTION (sample jaisa) ---------- */
+  .agTop{display:flex; justify-content:space-between; align-items:flex-start; margin-top:4px;}
+  .agTitle{border:none; outline:none; background:transparent; font-size:30px; font-weight:900; color:var(--ink); width:68%;}
+  .agSub{border:none; outline:none; background:transparent; font-size:15px; color:#5a6472; width:68%; margin-top:2px;}
+  .agUnderline{width:70px; height:4px; background:var(--yellow); margin-top:8px;}
+  .agDate{font-weight:700; font-size:15px; display:flex; align-items:center; gap:8px; color:var(--ink);}
+  .agDateIn{border:1px solid #bbb; padding:6px 10px; font-size:16px; color:#333; width:150px; text-align:center; outline:none;}
+  .agBand{display:flex; background:#eef1f5; margin:18px 0 6px; padding:12px 16px; gap:16px;}
+  .agBandL{flex:1; border-right:3px solid var(--yellow); padding-right:14px;}
+  .agBandR{flex:1;}
+  .agBand b{font-size:14px; color:var(--ink);}
+  .agBand textarea{width:100%; border:none; background:transparent; outline:none; resize:none;
+                   font-family:inherit; font-size:14px; margin-top:4px; line-height:1.5;}
+  .labour{display:inline-flex; align-items:center; gap:5px; margin-top:8px; font-size:14px; color:var(--ink);}
+  .num2{width:60px; border:none; border-bottom:1.5px solid #222; background:transparent;
+        text-align:center; font-size:14px; outline:none;}
+  .agSecHead{display:flex; gap:12px; margin:18px 0 10px; align-items:flex-start;}
+  .agSecHead b{font-size:20px; color:var(--ink); display:block;}
+  .agSecHead textarea{width:100%; border:none; background:transparent; outline:none; resize:none;
+                      font-family:inherit; font-size:14px; margin-top:4px; line-height:1.5;}
+  .agIcon{flex:none; width:36px; height:36px; border-radius:50%; background:var(--yellow);
+          display:flex; align-items:center; justify-content:center; font-size:17px;}
+  #agreeTable th{background:var(--black); color:var(--yellow); font-size:14px; padding:10px 6px;}
+  #agreeTable td{border:1px solid #d5dae2; padding:9px 6px; font-size:14px; text-align:center; color:var(--ink);}
+  #agreeTable td .line-input{width:100%; text-align:left; border-bottom:none;}
+  .agTotalLabel{background:#eef1f5; font-weight:800; text-align:right; font-size:16px; padding-right:14px;}
+  .agTotalPct{background:#eef1f5; font-weight:800; font-size:16px;}
+  .agNoteRow{display:flex; justify-content:space-between; align-items:flex-end; margin-top:24px; gap:20px;}
+  .agNote{display:flex; gap:12px; flex:1; align-items:flex-start;}
+  .agNote b{font-size:15px; color:var(--ink); display:block;}
+  .agNote textarea{width:100%; border:none; background:transparent; outline:none; resize:none;
+                   font-family:inherit; font-size:14px; margin-top:4px; line-height:1.5;}
 
   footer{background:var(--black); color:var(--yellow); text-align:center; padding:8px 12px 12px;}
   .addrRow input{border:none; border-bottom:1px dashed #6b5a10; background:transparent; color:var(--yellow);
@@ -110,12 +137,20 @@
     .toprow .line-input{width:60%;}
     #billTitle{width:100%; font-size:19px;}
     .infoRow{flex-direction:column; gap:2px;}
-    th,td{font-size:11px; padding:4px 2px;}
+    #billTable th,#billTable td{font-size:11px; padding:4px 2px;}
     input.num{width:48px; font-size:12px;}
     .tableWrap{overflow-x:auto;}
     .recRow{flex-direction:column; align-items:flex-end; gap:6px;}
     .sigArea{flex-direction:column; align-items:stretch; gap:30px;}
     .sigRight{justify-content:flex-end;}
+    .agTop{flex-direction:column; gap:10px;}
+    .agTitle{font-size:22px; width:100%;}
+    .agSub{width:100%;}
+    .agBand{flex-direction:column;}
+    .agBandL{border-right:none; padding-right:0; border-bottom:3px solid var(--yellow); padding-bottom:8px;}
+    .agNoteRow{flex-direction:column; align-items:stretch; gap:24px;}
+    .agNoteRow .sigRight{justify-content:flex-end;}
+    #agreeTable th,#agreeTable td{font-size:11px; padding:5px 2px;}
     .frow{font-size:11px;}
   }
 
@@ -135,6 +170,7 @@
   <button onclick="addRow()">+ Row</button>
   <button id="btnArea"  onclick="setMode('area')">📐 C/ Area Bill</button>
   <button id="btnFixed" onclick="setMode('fixed')">💰 Fixed Bill</button>
+  <button id="btnAgree" onclick="setMode('agree')">📄 Agreement</button>
   <button class="green" onclick="downloadPDF()">📥 PDF Download</button>
   <button class="green" onclick="window.print()">🖨 Print</button>
   <button class="blue" onclick="saveBill()">💾 Save Bill</button>
@@ -165,67 +201,128 @@
       </svg>
     </div>
 
-    <div class="toprow">
-      <span>KC No / Invoice No:<input class="line-input" id="kcNo" oninput="calc()"></span>
-      <span>Date:<input class="line-input" id="date" style="width:120px" oninput="calc()"></span>
-    </div>
-
-    <div class="titleRow"><input id="billTitle" value="BILL" oninput="calc()"></div>
-
-    <div class="infoRow"><b>Bill To:</b><textarea id="billTo" rows="3" oninput="calc()" placeholder="Customer / company name&#10;Builder / developer&#10;Area, City"></textarea></div>
-    <div class="infoRow"><b>Bill for:</b><input class="line-input" id="billFor" oninput="calc()" placeholder="Site office & model flat waghera"></div>
-    <div class="infoRow"><b>Subject:</b><input class="line-input" id="subject" oninput="calc()" placeholder="Bill ka subject likhein"></div>
-
-    <div class="tableWrap">
-    <table id="billTable" class="mode-area">
-      <thead>
-        <tr>
-          <th>S.no</th><th>Description</th>
-          <th class="arCol">C/ Area</th><th class="arCol">Rate</th>
-          <th class="fxCol">Total Amount</th>
-          <th class="pctCol">Qty (%)</th><th>Amount</th><th class="no-print"></th>
-        </tr>
-      </thead>
-      <tbody id="items">
-        <tr id="totalRow">
-          <td id="totalLabel" colspan="5" class="totalLabel">Total:</td>
-          <td class="amt" id="grandTotal">0/-</td>
-          <td class="no-print"></td>
-        </tr>
-      </tbody>
-    </table>
-    </div>
-
-    <div class="recRow">
-      <span>Received: <input id="received" type="number" value="0" oninput="calc()"></span>
-      <span>Balance: <span id="balance">Rs. 0</span></span>
-    </div>
-
-    <div class="msg">
-      <b>Message / Notes:</b>
-      <select id="noteSelect" class="no-print" onchange="addNote(this)">
-        <option value="">+ Common note select karein…</option>
-        <option>Payment is due within 7 days.</option>
-        <option>1 month warranty on wiring & repair work.</option>
-        <option>No warranty on burning / electrical items.</option>
-        <option>Goods once sold will not be taken back.</option>
-        <option>Only cash payment accepted.</option>
-        <option>Advance (bayana) required before starting work.</option>
-        <option>We request you to clear my invoice as soon as possible.</option>
-        <option>Thank you for choosing Abbas Electric Services!</option>
-      </select>
-      <textarea id="noteText" rows="2" oninput="calc()">Dear Sir this is the bill for the above mentioned work. So, we request you to clear my invoice as soon as possible.</textarea>
-    </div>
-
-    <div class="sigArea">
-      <div class="sigLeft">
-        <p>Thank you<br>Regards</p>
-        <div class="sigSpace"></div>
-        <div class="underline"></div>
-        <input id="name1" value="Abbas Ashraf" oninput="calc()">
-        <input id="name2" value="Abbas Electric Services" oninput="calc()">
+    <!-- ================= BILL (area / fixed) ================= -->
+    <div id="billSection">
+      <div class="toprow">
+        <span>KC No / Invoice No:<input class="line-input" id="kcNo" oninput="calc()"></span>
+        <span>Date:<input class="line-input" id="date" style="width:120px" oninput="calc()"></span>
       </div>
-      <div class="sigRight">Sign: <span class="line"></span></div>
+
+      <div class="titleRow"><input id="billTitle" value="BILL" oninput="calc()"></div>
+
+      <div class="infoRow"><b>Bill To:</b><textarea id="billTo" rows="3" oninput="calc()" placeholder="Customer / company name&#10;Builder / developer&#10;Area, City"></textarea></div>
+      <div class="infoRow"><b>Bill for:</b><input class="line-input" id="billFor" oninput="calc()" placeholder="Site office & model flat waghera"></div>
+      <div class="infoRow"><b>Subject:</b><input class="line-input" id="subject" oninput="calc()" placeholder="Bill ka subject likhein"></div>
+
+      <div class="tableWrap">
+      <table id="billTable" class="mode-area">
+        <thead>
+          <tr>
+            <th>S.no</th><th>Description</th>
+            <th class="arCol">C/ Area</th><th class="arCol">Rate</th>
+            <th class="fxCol">Total Amount</th>
+            <th class="pctCol">Qty (%)</th><th>Amount</th><th class="no-print"></th>
+          </tr>
+        </thead>
+        <tbody id="items">
+          <tr id="totalRow">
+            <td id="totalLabel" colspan="5" class="totalLabel">Total:</td>
+            <td class="amt" id="grandTotal">0/-</td>
+            <td class="no-print"></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="recRow">
+        <span>Received: <input id="received" type="number" value="0" oninput="calc()"></span>
+        <span>Balance: <span id="balance">Rs. 0</span></span>
+      </div>
+
+      <div class="msg">
+        <b>Message / Notes:</b>
+        <select id="noteSelect" class="no-print" onchange="addNote(this)">
+          <option value="">+ Common note select karein…</option>
+          <option>Payment is due within 7 days.</option>
+          <option>1 month warranty on wiring & repair work.</option>
+          <option>No warranty on burning / electrical items.</option>
+          <option>Goods once sold will not be taken back.</option>
+          <option>Only cash payment accepted.</option>
+          <option>Advance (bayana) required before starting work.</option>
+          <option>We request you to clear my invoice as soon as possible.</option>
+          <option>Thank you for choosing Abbas Electric Services!</option>
+        </select>
+        <textarea id="noteText" rows="2" oninput="calc()">Dear Sir this is the bill for the above mentioned work. So, we request you to clear my invoice as soon as possible.</textarea>
+      </div>
+
+      <div class="sigArea">
+        <div class="sigLeft">
+          <p>Thank you<br>Regards</p>
+          <div class="sigSpace"></div>
+          <div class="underline"></div>
+          <input id="name1" value="Abbas Ashraf" oninput="calc()">
+          <input id="name2" value="Abbas Electric Services" oninput="calc()">
+        </div>
+        <div class="sigRight">Sign: <span class="line"></span></div>
+      </div>
+    </div>
+
+    <!-- ================= AGREEMENT / QUOTATION ================= -->
+    <div id="agreeSection" style="display:none">
+      <div class="agTop">
+        <div>
+          <input id="agTitle" class="agTitle" value="QUOTATION / PROPOSAL" oninput="calcAg()">
+          <input id="agSub" class="agSub" value="ELECTRICAL & AC MAINTENANCE WORKS" oninput="calcAg()">
+          <div class="agUnderline"></div>
+        </div>
+        <div class="agDate">Date: <input id="agDate" class="agDateIn"></div>
+      </div>
+
+      <div class="agBand">
+        <div class="agBandL">
+          <b>To:</b>
+          <textarea id="agTo" rows="3" oninput="calcAg()" placeholder="Client / company ka naam&#10;aur address likhein"></textarea>
+        </div>
+        <div class="agBandR">
+          <b>Project Details:</b>
+          <textarea id="agDetails" rows="2" oninput="calcAg()" placeholder="Project / site ki tafseel"></textarea>
+          <span class="labour"><b>Labour Rate:</b> <input id="agLabour" class="num2" value="35" oninput="calcAg()">/-</span>
+        </div>
+      </div>
+
+      <div class="agSecHead">
+        <span class="agIcon">⚙</span>
+        <div style="flex:1">
+          <b>Scope of Work</b>
+          <textarea id="agScope" rows="3" oninput="calcAg()" placeholder="Scope of work likhein… (masalan: electric wiring + piping & board complete, covered area ke hisab se)"></textarea>
+        </div>
+      </div>
+
+      <div class="tableWrap">
+      <table id="agreeTable">
+        <thead>
+          <tr><th>S. No.</th><th>Description</th><th>Labour Rate</th><th class="no-print"></th></tr>
+        </thead>
+        <tbody id="agItems">
+          <tr id="agTotalRow">
+            <td colspan="2" class="agTotalLabel">Total</td>
+            <td class="agTotalPct" id="agTotalPct">0%</td>
+            <td class="no-print"></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="agNoteRow">
+        <div class="agNote">
+          <span class="agIcon">📝</span>
+          <div style="flex:1">
+            <b>Note:</b>
+            <textarea id="agNote" rows="2" oninput="calcAg()" placeholder="Note / shartein likhein… (masalan: company labour cost ada kare gi aur week ki full payment kare gi)"></textarea>
+          </div>
+        </div>
+        <div class="sigRight">Sign: <span class="line"></span></div>
+      </div>
     </div>
   </div>
 
@@ -243,7 +340,7 @@
 
 <script>
   const el = id => document.getElementById(id);
-  const tbody = el('items');
+  const tbody = el('items'), agbody = el('agItems');
   let mode = 'area', currentId = null;
 
   /* ===== SVG → PNG ===== */
@@ -269,12 +366,12 @@
     });
   }
 
-  /* ===== PDF: hidden A4 stage ===== */
+  /* ===== PDF ===== */
   function downloadPDF(){
     const src = el('pageEl');
     const clone = src.cloneNode(true);
-    const srcFields  = src.querySelectorAll('input,textarea');
-    const clnFields  = clone.querySelectorAll('input,textarea');
+    const srcFields = src.querySelectorAll('input,textarea');
+    const clnFields = clone.querySelectorAll('input,textarea');
     srcFields.forEach((orig,i)=>{
       const n = clnFields[i];
       if(orig.tagName==='TEXTAREA') n.textContent = orig.value;
@@ -305,7 +402,7 @@
       if(pg.scrollHeight <= 1140){ pg.style.height='1123px'; pg.style.overflow='hidden'; }
       const opt = {
         margin: 0,
-        filename: 'Bill-' + (el('kcNo').value || 'Abbas-Electric').replace(/[^\w.-]+/g,'_') + '.pdf',
+        filename: (mode==='agree' ? 'Agreement-' : 'Bill-') + (el('kcNo').value || 'Abbas-Electric').replace(/[^\w.-]+/g,'_') + '.pdf',
         image: { type:'jpeg', quality: 0.95 },
         html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 },
         jsPDF: { unit:'mm', format:'a4', orientation:'portrait' },
@@ -316,7 +413,7 @@
     }, 400);
   }
 
-  /* ===== DATA SAVE / LOAD ===== */
+  /* ===== DATA ===== */
   function getState(){
     return {
       id: currentId, mode,
@@ -328,15 +425,24 @@
         desc: r.querySelector('.desc').value, area: r.querySelector('.area').value,
         rate: r.querySelector('.rate').value, ftotal: r.querySelector('.ftotal').value,
         pct: r.querySelector('.pct').value
-      }))
+      })),
+      ag: {
+        title: el('agTitle').value, sub: el('agSub').value, date: el('agDate').value,
+        to: el('agTo').value, details: el('agDetails').value, labour: el('agLabour').value,
+        scope: el('agScope').value, note: el('agNote').value,
+        rows: [...agbody.rows].filter(r=>r.id!=='agTotalRow').map(r=>({
+          desc: r.querySelector('.adesc').value, pct: r.querySelector('.apct').value
+        }))
+      }
     };
   }
   function autoSave(){ localStorage.setItem('aes_current', JSON.stringify(getState())); }
   function getBills(){ try{ return JSON.parse(localStorage.getItem('aes_bills'))||[]; }catch(e){ return []; } }
   function upsert(s){
     const bills = getBills();
-    s.total = el('grandTotal').textContent;
-    s.label = ((s.billTo||'').split('\n')[0] || 'Bill') + ' — ' + s.total;
+    s.total = (s.mode==='agree') ? (el('agTotalPct').textContent) : el('grandTotal').textContent;
+    const who = (s.mode==='agree') ? (s.ag?.to||'') : (s.billTo||'');
+    s.label = (who.split('\n')[0] || (s.mode==='agree'?'Agreement':'Bill')) + ' — ' + s.total;
     const i = bills.findIndex(b=>b.id===s.id);
     if(i>=0) bills[i]=s; else bills.push(s);
     localStorage.setItem('aes_bills', JSON.stringify(bills));
@@ -354,7 +460,7 @@
     if(!s.id) s.id = Date.now();
     currentId = s.id;
     upsert(s); autoSave();
-    alert('✅ Bill history mein save ho gayi!');
+    alert('✅ Save ho gaya!');
   }
   function openBill(id){
     if(!id) return;
@@ -363,8 +469,9 @@
     el('billList').value='';
   }
   function hasContent(s){
-    return s.kcNo || s.billTo || s.billFor || s.subject ||
-      s.rows.some(r=>r.desc || +r.area || +r.rate || +r.ftotal);
+    return s.kcNo || s.billTo || s.billFor || s.subject || s.ag?.to || s.ag?.scope ||
+      s.rows.some(r=>r.desc || +r.area || +r.rate || +r.ftotal) ||
+      (s.ag?.rows||[]).some(r=>r.desc || +r.pct);
   }
   function newBill(){
     const s = getState();
@@ -392,16 +499,21 @@
     r.readAsText(f); inp.value='';
   }
 
-  /* ===== BILL UI ===== */
+  /* ===== MODES ===== */
   function setMode(m){
     mode = m;
+    el('billSection').style.display  = (m==='agree') ? 'none' : '';
+    el('agreeSection').style.display = (m==='agree') ? '' : 'none';
     el('billTable').classList.toggle('mode-area',  m==='area');
     el('billTable').classList.toggle('mode-fixed', m==='fixed');
-    el('totalLabel').colSpan = (m==='area') ? 5 : 3;   // fixed mein columns kam hain
+    el('totalLabel').colSpan = (m==='area') ? 5 : 3;
     el('btnArea').classList.toggle('active',  m==='area');
     el('btnFixed').classList.toggle('active', m==='fixed');
-    calc();
+    el('btnAgree').classList.toggle('active', m==='agree');
+    calc(); calcAg();
   }
+
+  /* ===== BILL rows ===== */
   function rowHTML(d){ d=d||{}; return `<tr>
     <td class="no"></td>
     <td><input class="line-input desc" placeholder="Description of work" value="${d.desc||''}" oninput="calc()"></td>
@@ -412,18 +524,12 @@
     <td class="amt">0/-</td>
     <td class="del no-print"><button onclick="this.closest('tr').remove();calc();">×</button></td>
   </tr>`; }
-  function addRow(d){ el('totalRow').insertAdjacentHTML('beforebegin', rowHTML(d)); renumber(); }
-  function renumber(){
-    let n=1;
-    [...tbody.rows].forEach(r=>{ if(r.id!=='totalRow') r.querySelector('.no').textContent = String(n++).padStart(2,'0'); });
-  }
   function calc(){
     let grand=0;
     [...tbody.rows].forEach(r=>{
       if(r.id==='totalRow') return;
       const area=+r.querySelector('.area').value||0, rate=+r.querySelector('.rate').value||0,
             ft=+r.querySelector('.ftotal').value||0, pct=+r.querySelector('.pct').value||0;
-      // Area mode: Area × Rate × Qty%  |  Fixed mode: seedha Total Amount
       const amt = (mode==='area') ? Math.round(area*rate*pct/100) : ft;
       r.querySelector('.amt').textContent = amt.toLocaleString()+'/-';
       grand += amt;
@@ -433,22 +539,64 @@
     el('balance').textContent = 'Rs. '+(grand-rec).toLocaleString();
     autoSave();
   }
+
+  /* ===== AGREEMENT rows ===== */
+  function agRowHTML(d){ d=d||{}; return `<tr>
+    <td class="no"></td>
+    <td><input class="line-input adesc" placeholder="Work description" value="${d.desc||''}" oninput="calcAg()"></td>
+    <td><input class="num apct" type="number" min="0" max="100" value="${d.pct!=null?d.pct:0}" oninput="calcAg()"> %</td>
+    <td class="del no-print"><button onclick="this.closest('tr').remove();calcAg();">×</button></td>
+  </tr>`; }
+  function calcAg(){
+    let sum=0;
+    [...agbody.rows].forEach(r=>{
+      if(r.id==='agTotalRow') return;
+      sum += +r.querySelector('.apct').value||0;
+    });
+    el('agTotalPct').textContent = sum + '%';
+  }
+  function renumberAg(){
+    let n=1;
+    [...agbody.rows].forEach(r=>{ if(r.id!=='agTotalRow') r.querySelector('.no').textContent = String(n++).padStart(2,'0'); });
+  }
+
+  function addRow(){
+    if(mode==='agree'){ el('agTotalRow').insertAdjacentHTML('beforebegin', agRowHTML()); renumberAg(); }
+    else { el('totalRow').insertAdjacentHTML('beforebegin', rowHTML()); renumber(); }
+  }
+  function renumber(){
+    let n=1;
+    [...tbody.rows].forEach(r=>{ if(r.id!=='totalRow') r.querySelector('.no').textContent = String(n++).padStart(2,'0'); });
+  }
+
   function addNote(sel){
     if(!sel.value) return;
     el('noteText').value += (el('noteText').value?'\n':'') + '• ' + sel.value;
     sel.value=''; calc();
   }
+
   function setState(s){
     currentId = (s&&s.id)||null;
     el('kcNo').value=s?.kcNo||''; el('date').value=s?.date||today();
     el('billTitle').value=s?.title||'BILL';
     el('billTo').value=s?.billTo||''; el('billFor').value=s?.billFor||''; el('subject').value=s?.subject||'';
-    el('received').value=s?.received||0; el('noteText').value=s?.notes||'';
+    el('received').value=s?.received||0;
+    el('noteText').value=s?.notes||'Dear Sir this is the bill for the above mentioned work. So, we request you to clear my invoice as soon as possible.';
     el('addr').value=s?.addr||''; el('name1').value=s?.name1||'Abbas Ashraf';
     el('name2').value=s?.name2||'Abbas Electric Services';
     [...tbody.rows].forEach(r=>{ if(r.id!=='totalRow') r.remove(); });
-    const rows = (s&&s.rows&&s.rows.length)?s.rows:[{},{},{}];
-    rows.forEach(rw=>addRow(rw));
+    ((s&&s.rows&&s.rows.length)?s.rows:[{},{},{}]).forEach(rw=>{ el('totalRow').insertAdjacentHTML('beforebegin', rowHTML(rw)); });
+    // agreement
+    const a = s?.ag;
+    el('agTitle').value=a?.title||'QUOTATION / PROPOSAL';
+    el('agSub').value=a?.sub||'ELECTRICAL & AC MAINTENANCE WORKS';
+    el('agDate').value=a?.date||today();
+    el('agTo').value=a?.to||''; el('agDetails').value=a?.details||'';
+    el('agLabour').value=a?.labour||'35';
+    el('agScope').value=a?.scope||''; el('agNote').value=a?.note||'';
+    [...agbody.rows].forEach(r=>{ if(r.id!=='agTotalRow') r.remove(); });
+    ((a&&a.rows&&a.rows.length)?a.rows:[{},{},{}]).forEach(rw=>{ el('agTotalRow').insertAdjacentHTML('beforebegin', agRowHTML(rw)); });
+    renumber(); renumberAg();
     setMode(s?.mode||'area');
   }
   function today(){
