@@ -272,7 +272,7 @@
           <input id="agTitle" class="agTitle" value="QUOTATION / PROPOSAL" oninput="calcAg()">
           <div class="agUnderline"></div>
         </div>
-        <div class="agDate">Date: <input id="agDate" class="agDateIn"></div>
+        <div class="agDate">Date: <input id="agDate" class="agDateIn" oninput="calcAg()"></div>
       </div>
 
       <div class="agBand">
@@ -341,8 +341,12 @@ Collective work excluding fixing installation based on covered area (in square f
   const tbody = el('items'), agbody = el('agItems');
   let mode = 'area', currentId = null;
 
+  const DEF_MSG   = 'Dear Sir this is the bill for the above mentioned work. So, we request you to clear my invoice as soon as possible.';
   const DEF_SCOPE = 'For electric wiring + piping & board complete.\nCollective work excluding fixing installation based on covered area (in square feet).';
   const DEF_NOTE  = 'The company will pay the labour cost and bill to full payment for the week.';
+
+  /* special characters safe (quotes waghera se row na toote) */
+  const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
   /* ===== SVG → PNG ===== */
   function convertSVGs(){
@@ -372,7 +376,7 @@ Collective work excluding fixing installation based on covered area (in square f
     const src = el('pageEl');
     const clone = src.cloneNode(true);
 
-    // 1) current values sync
+    // values sync
     const srcFields = src.querySelectorAll('input,textarea');
     const clnFields = clone.querySelectorAll('input,textarea');
     srcFields.forEach((orig,i)=>{
@@ -381,11 +385,17 @@ Collective work excluding fixing installation based on covered area (in square f
       else n.setAttribute('value', orig.value);
     });
 
-    // 2) cleanup: delete buttons, placeholders
     clone.querySelectorAll('.no-print').forEach(n=>n.remove());
     clone.querySelectorAll('[placeholder]').forEach(n=>n.removeAttribute('placeholder'));
 
-    // 3) textareas → div (html2canvas textarea wrap nahi karta, is liye yeh fix)
+    // Received input → plain number (PDF mein box na dikhe)
+    clone.querySelectorAll('.recRow input').forEach(i=>{
+      const sp = document.createElement('span');
+      sp.textContent = (+i.value||0).toLocaleString();
+      i.replaceWith(sp);
+    });
+
+    // textareas → div (wrap fix)
     clone.querySelectorAll('textarea').forEach(t=>{
       const div = document.createElement('div');
       div.textContent = t.value;
@@ -416,9 +426,12 @@ Collective work excluding fixing installation based on covered area (in square f
     setTimeout(()=>{
       const pg = d.querySelector('.page');
       if(pg.scrollHeight <= 1140){ pg.style.height='1123px'; pg.style.overflow='hidden'; }
+      const baseName = (mode==='agree')
+        ? 'Agreement-' + (el('agTo').value.split('\n')[0] || el('agDate').value || 'Abbas-Electric')
+        : 'Bill-' + (el('kcNo').value || el('date').value || 'Abbas-Electric');
       const opt = {
         margin: 0,
-        filename: (mode==='agree' ? 'Agreement-' : 'Bill-') + (el('kcNo').value || 'Abbas-Electric').replace(/[^\w.-]+/g,'_') + '.pdf',
+        filename: baseName.replace(/[^\w.-]+/g,'_') + '.pdf',
         image: { type:'jpeg', quality: 0.95 },
         html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 },
         jsPDF: { unit:'mm', format:'a4', orientation:'portrait' },
@@ -468,7 +481,7 @@ Collective work excluding fixing installation based on covered area (in square f
     const sel = el('billList');
     sel.innerHTML = '<option value="">📂 Saved Bills ('+getBills().length+')…</option>';
     getBills().slice().reverse().forEach(b=>{
-      sel.innerHTML += `<option value="${b.id}">${b.label}</option>`;
+      sel.innerHTML += `<option value="${b.id}">${esc(b.label)}</option>`;
     });
   }
   function saveBill(){
@@ -532,7 +545,7 @@ Collective work excluding fixing installation based on covered area (in square f
   /* ===== BILL rows ===== */
   function rowHTML(d){ d=d||{}; return `<tr>
     <td class="no"></td>
-    <td><input class="line-input desc" placeholder="Description of work" value="${d.desc||''}" oninput="calc()"></td>
+    <td><input class="line-input desc" placeholder="Description of work" value="${esc(d.desc)}" oninput="calc()"></td>
     <td class="arCol"><input class="num area"  type="number" min="0" value="${d.area||0}" oninput="calc()"></td>
     <td class="arCol"><input class="num rate"  type="number" min="0" value="${d.rate||0}" oninput="calc()"></td>
     <td class="fxCol"><input class="num ftotal" type="number" min="0" value="${d.ftotal||0}" oninput="calc()"></td>
@@ -553,13 +566,14 @@ Collective work excluding fixing installation based on covered area (in square f
     el('grandTotal').textContent = grand.toLocaleString()+'/-';
     const rec = +el('received').value||0;
     el('balance').textContent = 'Rs. '+(grand-rec).toLocaleString();
+    renumber();
     autoSave();
   }
 
   /* ===== AGREEMENT rows ===== */
   function agRowHTML(d){ d=d||{}; return `<tr>
     <td class="no"></td>
-    <td><input class="line-input adesc" placeholder="Work description" value="${d.desc||''}" oninput="calcAg()"></td>
+    <td><input class="line-input adesc" placeholder="Work description" value="${esc(d.desc)}" oninput="calcAg()"></td>
     <td><input class="num apct" type="number" min="0" max="100" value="${d.pct!=null?d.pct:0}" oninput="calcAg()"> %</td>
     <td class="del no-print"><button onclick="this.closest('tr').remove();calcAg();">×</button></td>
   </tr>`; }
@@ -570,6 +584,8 @@ Collective work excluding fixing installation based on covered area (in square f
       sum += +r.querySelector('.apct').value||0;
     });
     el('agTotalPct').textContent = sum + '%';
+    renumberAg();
+    autoSave();          // <-- agreement ka data bhi ab auto-save
   }
   function renumberAg(){
     let n=1;
@@ -594,21 +610,22 @@ Collective work excluding fixing installation based on covered area (in square f
   function setState(s){
     currentId = (s&&s.id)||null;
     el('kcNo').value=s?.kcNo||''; el('date').value=s?.date||today();
-    el('billTitle').value=s?.title||'BILL';
+    el('billTitle').value = s?.title ?? 'BILL';
     el('billTo').value=s?.billTo||''; el('billFor').value=s?.billFor||''; el('subject').value=s?.subject||'';
     el('received').value=s?.received||0;
-    el('noteText').value=s?.notes||'Dear Sir this is the bill for the above mentioned work. So, we request you to clear my invoice as soon as possible.';
-    el('addr').value=s?.addr||''; el('name1').value=s?.name1||'Abbas Ashraf';
-    el('name2').value=s?.name2||'Abbas Electric Services';
+    el('noteText').value = s?.notes ?? DEF_MSG;
+    el('addr').value=s?.addr||'';
+    el('name1').value = s?.name1 ?? 'Abbas Ashraf';
+    el('name2').value = s?.name2 ?? 'Abbas Electric Services';
     [...tbody.rows].forEach(r=>{ if(r.id!=='totalRow') r.remove(); });
     ((s&&s.rows&&s.rows.length)?s.rows:[{},{},{}]).forEach(rw=>{ el('totalRow').insertAdjacentHTML('beforebegin', rowHTML(rw)); });
     const a = s?.ag;
-    el('agTitle').value=a?.title||'QUOTATION / PROPOSAL';
+    el('agTitle').value = a?.title ?? 'QUOTATION / PROPOSAL';
     el('agDate').value=a?.date||today();
     el('agTo').value=a?.to||''; el('agDetails').value=a?.details||'';
-    el('agLabour').value=a?.labour||'35';
-    el('agScope').value=a?.scope||DEF_SCOPE;
-    el('agNote').value=a?.note||DEF_NOTE;
+    el('agLabour').value = a?.labour ?? '35';
+    el('agScope').value = a?.scope ?? DEF_SCOPE;
+    el('agNote').value = a?.note ?? DEF_NOTE;
     [...agbody.rows].forEach(r=>{ if(r.id!=='agTotalRow') r.remove(); });
     ((a&&a.rows&&a.rows.length)?a.rows:[{},{},{}]).forEach(rw=>{ el('agTotalRow').insertAdjacentHTML('beforebegin', agRowHTML(rw)); });
     renumber(); renumberAg();
