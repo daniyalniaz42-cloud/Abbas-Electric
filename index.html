@@ -371,6 +371,8 @@ Collective work excluding fixing installation based on covered area (in square f
   function downloadPDF(){
     const src = el('pageEl');
     const clone = src.cloneNode(true);
+
+    // 1) current values sync
     const srcFields = src.querySelectorAll('input,textarea');
     const clnFields = clone.querySelectorAll('input,textarea');
     srcFields.forEach((orig,i)=>{
@@ -378,8 +380,21 @@ Collective work excluding fixing installation based on covered area (in square f
       if(orig.tagName==='TEXTAREA') n.textContent = orig.value;
       else n.setAttribute('value', orig.value);
     });
+
+    // 2) cleanup: delete buttons, placeholders
     clone.querySelectorAll('.no-print').forEach(n=>n.remove());
     clone.querySelectorAll('[placeholder]').forEach(n=>n.removeAttribute('placeholder'));
+
+    // 3) textareas → div (html2canvas textarea wrap nahi karta, is liye yeh fix)
+    clone.querySelectorAll('textarea').forEach(t=>{
+      const div = document.createElement('div');
+      div.textContent = t.value;
+      div.setAttribute('style',
+        'white-space:pre-wrap;font-family:Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.5;' +
+        'color:#222;border:none;background:transparent;width:100%;margin-top:4px;min-height:1em;text-align:left;');
+      t.replaceWith(div);
+    });
+
     const ar = clone.querySelector('.arrows');
     if(ar) ar.innerHTML = '<span style="color:#F7C11E;font-size:44px;font-weight:900;line-height:60px;">&gt;&gt;&gt;</span>';
     clone.style.margin = '0';
@@ -587,7 +602,6 @@ Collective work excluding fixing installation based on covered area (in square f
     el('name2').value=s?.name2||'Abbas Electric Services';
     [...tbody.rows].forEach(r=>{ if(r.id!=='totalRow') r.remove(); });
     ((s&&s.rows&&s.rows.length)?s.rows:[{},{},{}]).forEach(rw=>{ el('totalRow').insertAdjacentHTML('beforebegin', rowHTML(rw)); });
-    // agreement
     const a = s?.ag;
     el('agTitle').value=a?.title||'QUOTATION / PROPOSAL';
     el('agDate').value=a?.date||today();
