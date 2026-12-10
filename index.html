@@ -83,7 +83,6 @@
   /* ---------- AGREEMENT SECTION ---------- */
   .agTop{display:flex; justify-content:space-between; align-items:flex-start; margin-top:4px;}
   .agTitle{border:none; outline:none; background:transparent; font-size:30px; font-weight:900; color:var(--ink); width:68%;}
-  .agSub{border:none; outline:none; background:transparent; font-size:15px; color:#5a6472; width:68%; margin-top:2px;}
   .agUnderline{width:70px; height:4px; background:var(--yellow); margin-top:8px;}
   .agDate{font-weight:700; font-size:15px; display:flex; align-items:center; gap:8px; color:var(--ink);}
   .agDateIn{border:1px solid #bbb; padding:6px 10px; font-size:16px; color:#333; width:150px; text-align:center; outline:none;}
@@ -145,7 +144,6 @@
     .sigRight{justify-content:flex-end;}
     .agTop{flex-direction:column; gap:10px;}
     .agTitle{font-size:22px; width:100%;}
-    .agSub{width:100%;}
     .agBand{flex-direction:column;}
     .agBandL{border-right:none; padding-right:0; border-bottom:3px solid var(--yellow); padding-bottom:8px;}
     .agNoteRow{flex-direction:column; align-items:stretch; gap:24px;}
@@ -272,7 +270,6 @@
       <div class="agTop">
         <div>
           <input id="agTitle" class="agTitle" value="QUOTATION / PROPOSAL" oninput="calcAg()">
-          <input id="agSub" class="agSub" value="ELECTRICAL WORKS" oninput="calcAg()">
           <div class="agUnderline"></div>
         </div>
         <div class="agDate">Date: <input id="agDate" class="agDateIn"></div>
@@ -346,7 +343,6 @@ Collective work excluding fixing installation based on covered area (in square f
 
   const DEF_SCOPE = 'For electric wiring + piping & board complete.\nCollective work excluding fixing installation based on covered area (in square feet).';
   const DEF_NOTE  = 'The company will pay the labour cost and bill to full payment for the week.';
-  const DEF_SUB   = 'ELECTRICAL WORKS';
 
   /* ===== SVG → PNG ===== */
   function convertSVGs(){
@@ -432,7 +428,7 @@ Collective work excluding fixing installation based on covered area (in square f
         pct: r.querySelector('.pct').value
       })),
       ag: {
-        title: el('agTitle').value, sub: el('agSub').value, date: el('agDate').value,
+        title: el('agTitle').value, date: el('agDate').value,
         to: el('agTo').value, details: el('agDetails').value, labour: el('agLabour').value,
         scope: el('agScope').value, note: el('agNote').value,
         rows: [...agbody.rows].filter(r=>r.id!=='agTotalRow').map(r=>({
@@ -594,7 +590,6 @@ Collective work excluding fixing installation based on covered area (in square f
     // agreement
     const a = s?.ag;
     el('agTitle').value=a?.title||'QUOTATION / PROPOSAL';
-    el('agSub').value=a?.sub||DEF_SUB;
     el('agDate').value=a?.date||today();
     el('agTo').value=a?.to||''; el('agDetails').value=a?.details||'';
     el('agLabour').value=a?.labour||'35';
