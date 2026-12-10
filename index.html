@@ -80,7 +80,7 @@
   .sigRight{font-weight:700; font-size:18px; font-family:Georgia,serif; display:flex; align-items:flex-end;}
   .sigRight .line{width:160px; border-bottom:1.5px solid #222; margin-left:8px;}
 
-  /* ---------- AGREEMENT SECTION (sample jaisa) ---------- */
+  /* ---------- AGREEMENT SECTION ---------- */
   .agTop{display:flex; justify-content:space-between; align-items:flex-start; margin-top:4px;}
   .agTitle{border:none; outline:none; background:transparent; font-size:30px; font-weight:900; color:var(--ink); width:68%;}
   .agSub{border:none; outline:none; background:transparent; font-size:15px; color:#5a6472; width:68%; margin-top:2px;}
@@ -272,7 +272,7 @@
       <div class="agTop">
         <div>
           <input id="agTitle" class="agTitle" value="QUOTATION / PROPOSAL" oninput="calcAg()">
-          <input id="agSub" class="agSub" value="ELECTRICAL & AC MAINTENANCE WORKS" oninput="calcAg()">
+          <input id="agSub" class="agSub" value="ELECTRICAL WORKS" oninput="calcAg()">
           <div class="agUnderline"></div>
         </div>
         <div class="agDate">Date: <input id="agDate" class="agDateIn"></div>
@@ -294,7 +294,8 @@
         <span class="agIcon">⚙</span>
         <div style="flex:1">
           <b>Scope of Work</b>
-          <textarea id="agScope" rows="3" oninput="calcAg()" placeholder="Scope of work likhein… (masalan: electric wiring + piping & board complete, covered area ke hisab se)"></textarea>
+          <textarea id="agScope" rows="3" oninput="calcAg()">For electric wiring + piping &amp; board complete.
+Collective work excluding fixing installation based on covered area (in square feet).</textarea>
         </div>
       </div>
 
@@ -318,7 +319,7 @@
           <span class="agIcon">📝</span>
           <div style="flex:1">
             <b>Note:</b>
-            <textarea id="agNote" rows="2" oninput="calcAg()" placeholder="Note / shartein likhein… (masalan: company labour cost ada kare gi aur week ki full payment kare gi)"></textarea>
+            <textarea id="agNote" rows="2" oninput="calcAg()">The company will pay the labour cost and bill to full payment for the week.</textarea>
           </div>
         </div>
         <div class="sigRight">Sign: <span class="line"></span></div>
@@ -342,6 +343,10 @@
   const el = id => document.getElementById(id);
   const tbody = el('items'), agbody = el('agItems');
   let mode = 'area', currentId = null;
+
+  const DEF_SCOPE = 'For electric wiring + piping & board complete.\nCollective work excluding fixing installation based on covered area (in square feet).';
+  const DEF_NOTE  = 'The company will pay the labour cost and bill to full payment for the week.';
+  const DEF_SUB   = 'ELECTRICAL WORKS';
 
   /* ===== SVG → PNG ===== */
   function convertSVGs(){
@@ -469,7 +474,7 @@
     el('billList').value='';
   }
   function hasContent(s){
-    return s.kcNo || s.billTo || s.billFor || s.subject || s.ag?.to || s.ag?.scope ||
+    return s.kcNo || s.billTo || s.billFor || s.subject || s.ag?.to || s.ag?.details ||
       s.rows.some(r=>r.desc || +r.area || +r.rate || +r.ftotal) ||
       (s.ag?.rows||[]).some(r=>r.desc || +r.pct);
   }
@@ -589,11 +594,12 @@
     // agreement
     const a = s?.ag;
     el('agTitle').value=a?.title||'QUOTATION / PROPOSAL';
-    el('agSub').value=a?.sub||'ELECTRICAL & AC MAINTENANCE WORKS';
+    el('agSub').value=a?.sub||DEF_SUB;
     el('agDate').value=a?.date||today();
     el('agTo').value=a?.to||''; el('agDetails').value=a?.details||'';
     el('agLabour').value=a?.labour||'35';
-    el('agScope').value=a?.scope||''; el('agNote').value=a?.note||'';
+    el('agScope').value=a?.scope||DEF_SCOPE;
+    el('agNote').value=a?.note||DEF_NOTE;
     [...agbody.rows].forEach(r=>{ if(r.id!=='agTotalRow') r.remove(); });
     ((a&&a.rows&&a.rows.length)?a.rows:[{},{},{}]).forEach(rw=>{ el('agTotalRow').insertAdjacentHTML('beforebegin', agRowHTML(rw)); });
     renumber(); renumberAg();
